@@ -8,8 +8,8 @@ export interface Polled<T> {
   refresh: () => void
 }
 
-function usePolled<T>(fetcher: (() => Promise<T>) | null, intervalMs: number): Polled<T> {
-  const [state, setState] = useState<{ data: T | null; error: string | null }>({ data: null, error: null })
+function usePolled<T>(fetcher: (() => Promise<T>) | null, intervalMs: number, initial: T | null = null): Polled<T> {
+  const [state, setState] = useState<{ data: T | null; error: string | null }>({ data: initial, error: null })
   const tick = useRef<() => void>(() => {})
   useEffect(() => {
     if (!fetcher) return
@@ -35,8 +35,9 @@ function usePolled<T>(fetcher: (() => Promise<T>) | null, intervalMs: number): P
   return { ...state, refresh }
 }
 
-/** The sites this Wattshift knows. */
-export const useSites = (intervalMs = 5000) => usePolled<SiteInfo[]>(getSites, intervalMs)
+/** The sites this Wattshift knows. None until the API says so: the Live page then opens on its recorded run, not on a wait. */
+const NONE: SiteInfo[] = []
+export const useSites = (intervalMs = 5000) => usePolled<SiteInfo[]>(getSites, intervalMs, NONE)
 
 /** One site's whole page, every 2 seconds by default (the five-minute demo moves in seconds). */
 export function useSitePoll(siteId: string | null, intervalMs = 2000): Polled<SiteView> {

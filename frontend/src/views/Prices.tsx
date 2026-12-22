@@ -151,15 +151,7 @@ function PriceChart({ forecast }: { forecast: Forecast }) {
   )
 }
 
-export function Prices({ data, error }: { data: Snapshot | null; error: string | null }) {
-  if (!data) {
-    return (
-      <>
-        <PageHead title="Prices today">What electricity costs across the day in Maharashtra, and which hours are cheap.</PageHead>
-        <p role="status" className="py-8 text-ink-2">{error ? 'Waiting for the Wattshift API to come up…' : 'Loading…'}</p>
-      </>
-    )
-  }
+export function Prices({ data, saved, error }: { data: Snapshot; saved: boolean; error: string | null }) {
   const { forecast, tariff, jobs } = data
   const bands = dayBands(tariff.rules, tariff.season_now)
   const nowHour = istFraction(forecast.now)
@@ -237,7 +229,7 @@ export function Prices({ data, error }: { data: Snapshot | null; error: string |
 
       <Section title="The exchange price, hour by hour" note={<>The forecast comes from the Indian Energy Exchange (<Term k="iex">IEX</Term>). This is a different number from the tariff price above: it also follows the market price, which moves every 15 minutes. Wattshift starts a job in the cheapest hour that still meets its deadline.</>}>
         {forecast.blocks.length === 0 ? (
-          <p className="text-ink-2">No price data for the coming hours yet. The exchange publishes tomorrow’s prices around midday.</p>
+          <p className="text-ink-2">{saved ? 'The latest exchange prices appear here once the live server answers.' : 'No price data for the coming hours yet. The exchange publishes tomorrow’s prices around midday.'}</p>
         ) : (
           forecast.blocks.length < 24 ? (
             <>

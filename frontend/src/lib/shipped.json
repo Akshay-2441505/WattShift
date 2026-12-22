@@ -1,0 +1,218 @@
+{
+ "snapshot": {
+  "forecast": {
+   "now": "2026-12-22T09:32:52.659090+00:00",
+   "mode": "live",
+   "sim_scale": 1.0,
+   "source": "iex_dam",
+   "carbon_modeled": true,
+   "blocks": []
+  },
+  "tariff": {
+   "base_rate_rs_kwh": 8.44,
+   "verified": true,
+   "valid_until": "2027-03-31",
+   "source": "MERC Case No. 75 of 2025, order dated 25 Mar 2026 (FY 2026-27, HT I-A Industry)",
+   "notes": [
+    "Peak +25% for HT Industrial comes from the 28 Mar 2025 order (Case 217 of 2024); Table 8 of the 25 Mar 2026 order shows +20% with its footnote text missing.",
+    "Energy charge is per kVAh; wheeling (Rs 0.81) and fixed charges are excluded because they do not vary by time."
+   ],
+   "season_now": "oct_mar",
+   "rules": [
+    {
+     "zone": "baseline",
+     "start_hour": 0,
+     "end_hour": 9,
+     "season": null,
+     "adj_pct": 0.0
+    },
+    {
+     "zone": "solar",
+     "start_hour": 9,
+     "end_hour": 17,
+     "season": "apr_sep",
+     "adj_pct": -15.0
+    },
+    {
+     "zone": "solar",
+     "start_hour": 9,
+     "end_hour": 17,
+     "season": "oct_mar",
+     "adj_pct": -25.0
+    },
+    {
+     "zone": "peak",
+     "start_hour": 17,
+     "end_hour": 24,
+     "season": null,
+     "adj_pct": 25.0
+    }
+   ]
+  },
+  "jobs": [
+   {
+    "id": "db8f42c6-7663-410c-9d94-e1930121159c",
+    "status": "done",
+    "provider": "kaggle",
+    "duration_minutes": 60,
+    "deadline": "2026-09-22T11:00:00Z",
+    "power_kw": 10.0,
+    "assigned_window_start": "2026-09-22T06:59:00Z",
+    "tod_zone": "solar",
+    "baseline_cost_rs": 105.5,
+    "planned_cost_rs": 71.74,
+    "submitted_at": "2026-09-21T13:33:03.887460Z",
+    "executed_at": "2026-09-22T07:38:15.747180Z",
+    "failure_reason": null,
+    "actual_cost_rs": 71.74,
+    "saved_rs": 33.76
+   },
+   {
+    "id": "2992639f-2b42-4e6d-a2f4-d31cf630cfc2",
+    "status": "done",
+    "provider": "kaggle",
+    "duration_minutes": 60,
+    "deadline": "2026-09-22T11:00:00Z",
+    "power_kw": 10.0,
+    "assigned_window_start": "2026-09-22T06:48:00Z",
+    "tod_zone": "solar",
+    "baseline_cost_rs": 105.5,
+    "planned_cost_rs": 71.74,
+    "submitted_at": "2026-09-21T13:30:37.889100Z",
+    "executed_at": "2026-09-22T06:50:16.353060Z",
+    "failure_reason": null,
+    "actual_cost_rs": 71.74,
+    "saved_rs": 33.76
+   }
+  ],
+  "savings": {
+   "total": 67.52,
+   "today": 0.0,
+   "week": 0.0,
+   "daily_avg": 0.0,
+   "daily": [
+    {
+     "date": "2026-12-16",
+     "saved": 0.0
+    },
+    {
+     "date": "2026-12-17",
+     "saved": 0.0
+    },
+    {
+     "date": "2026-12-18",
+     "saved": 0.0
+    },
+    {
+     "date": "2026-12-19",
+     "saved": 0.0
+    },
+    {
+     "date": "2026-12-20",
+     "saved": 0.0
+    },
+    {
+     "date": "2026-12-21",
+     "saved": 0.0
+    },
+    {
+     "date": "2026-12-22",
+     "saved": 0.0
+    }
+   ],
+   "jobs_counted": 2,
+   "baseline_total": 211.0,
+   "pct_saved": 32.0
+  },
+  "fetchedAt": 1797931971743
+ },
+ "measured": {
+  "basis": {
+   "gpu": "Tesla T4",
+   "power_limit_w": 70.0,
+   "per": "GPU-hour",
+   "tariff": "Maharashtra MSEDCL HT industrial, time of day",
+   "base_rate_rs_kwh": 8.44
+  },
+  "summary": {
+   "pairs": 2,
+   "simulated_pairs": 2,
+   "waiting": 0,
+   "avg_watts_without": 66.565,
+   "avg_watts_with": 67.91,
+   "rs_per_gpu_hour_without": 0.7023,
+   "rs_per_gpu_hour_with": 0.4871,
+   "saved_rs_per_gpu_hour": 0.2152,
+   "pct_saved": 30.64
+  },
+  "jobs": [
+   {
+    "job_id": "db8f42c6-7663-410c-9d94-e1930121159c",
+    "submitted_at": "2026-09-21T13:33:03.887460+00:00",
+    "job_status": "done",
+    "complete": true,
+    "without": {
+     "status": "done",
+     "started_at": "2026-09-21T14:03:55.857240+00:00",
+     "planned_start": null,
+     "zone": "peak",
+     "avg_watts": 67.18,
+     "energy_wh": 0.5411,
+     "rs_per_gpu_hour": 0.7087
+    },
+    "with": {
+     "status": "done",
+     "started_at": "2026-09-22T07:38:15.747180+00:00",
+     "planned_start": null,
+     "zone": "solar",
+     "avg_watts": 68.1,
+     "energy_wh": 0.5485,
+     "rs_per_gpu_hour": 0.4885
+    },
+    "simulated": true,
+    "saved_rs_per_gpu_hour": 0.2202,
+    "pct_saved": 31.07
+   },
+   {
+    "job_id": "2992639f-2b42-4e6d-a2f4-d31cf630cfc2",
+    "submitted_at": "2026-09-21T13:30:37.889100+00:00",
+    "job_status": "done",
+    "complete": true,
+    "without": {
+     "status": "done",
+     "started_at": "2026-09-21T13:33:33.944940+00:00",
+     "planned_start": null,
+     "zone": "peak",
+     "avg_watts": 65.95,
+     "energy_wh": 0.5312,
+     "rs_per_gpu_hour": 0.6958
+    },
+    "with": {
+     "status": "done",
+     "started_at": "2026-09-22T06:50:16.353060+00:00",
+     "planned_start": null,
+     "zone": "solar",
+     "avg_watts": 67.72,
+     "energy_wh": 0.5455,
+     "rs_per_gpu_hour": 0.4858
+    },
+    "simulated": true,
+    "saved_rs_per_gpu_hour": 0.21,
+    "pct_saved": 30.18
+   }
+  ]
+ },
+ "sample": {
+  "jobs": 14627,
+  "fleet_gpus": 968,
+  "price_window": {
+   "from": "2026-08-17",
+   "to": "2026-09-13"
+  },
+  "source": "Helios (SenseTime, CC-BY-4.0): a real job log from a 2020 GPU research cluster, moved onto 17 Aug to 13 Sep 2026 keeping weekdays and times of day. It is not an Indian GPU provider's data."
+ },
+ "health": {
+  "ok": true,
+  "can_run_jobs": false
+ }
+}

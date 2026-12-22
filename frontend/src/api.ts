@@ -4,10 +4,20 @@ export type { Job }
 // Dev: /api is proxied to FastAPI by Vite. Deployed: set VITE_API_URL to the backend origin.
 const BASE = import.meta.env.VITE_API_URL ?? '/api'
 
-async function get<T>(path: string): Promise<T> {
-  const r = await fetch(`${BASE}${path}`)
-  if (!r.ok) throw new Error(`${path} → HTTP ${r.status}`)
-  return r.json()
+// Pages poll every few seconds, but a sleeping server takes about a minute to answer: a poll joins the request already
+// waiting instead of piling another onto the server as it wakes. The timeout frees the path if an answer never comes.
+const inFlight = new Map<string, Promise<unknown>>()
+
+function get<T>(path: string): Promise<T> {
+  const waiting = inFlight.get(path)
+  if (waiting) return waiting as Promise<T>
+  const request = (async () => {
+    const r = await fetch(`${BASE}${path}`, { signal: AbortSignal.timeout(90_000) })
+    if (!r.ok) throw new Error(`${path} → HTTP ${r.status}`)
+    return r.json()
+  })().finally(() => inFlight.delete(path))
+  inFlight.set(path, request)
+  return request
 }
 
 export interface NewJob {

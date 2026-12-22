@@ -175,6 +175,23 @@ select {
   top: 12px;
 }
 
+/* Floats over the page, so nothing jumps when the live answer arrives and it goes away. */
+.saved-note {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 50;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+  background: var(--color-ink);
+  color: var(--color-board);
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 500;
+}
+
 /* ---- controls ---------------------------------------------------------------------------------------------- */
 .btn {
   display: inline-flex;

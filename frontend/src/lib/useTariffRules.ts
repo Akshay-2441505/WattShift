@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getTariff } from '../api'
 import { dayBands } from './tariff'
+import { seasonAt } from './time'
 import type { Tariff, TariffRule } from '../types'
 
 // The MERC order for HT industrial, FY 2026-27. Used until (or unless) the API answers with the live copy.
@@ -12,11 +13,6 @@ const FALLBACK_RULES: TariffRule[] = [
 ]
 const FALLBACK_BASE = 8.44
 
-const seasonNow = (): 'apr_sep' | 'oct_mar' => {
-  const m = new Date().getMonth() + 1
-  return m >= 4 && m <= 9 ? 'apr_sep' : 'oct_mar'
-}
-
 /** The real tariff as bands of the day, with the printed order as a fallback so the pictures never wait on the network. */
 export function useTariffRules() {
   const [tariff, setTariff] = useState<Pick<Tariff, 'rules' | 'base_rate_rs_kwh' | 'season_now'> | null>(null)
@@ -25,7 +21,7 @@ export function useTariffRules() {
   }, [])
   const rules = tariff?.rules ?? FALLBACK_RULES
   const base = tariff?.base_rate_rs_kwh ?? FALLBACK_BASE
-  const season = tariff?.season_now ?? seasonNow()
+  const season = tariff?.season_now ?? seasonAt(Date.now())
   const bands = useMemo(() => dayBands(rules, season), [rules, season])
   return { bands, base }
 }

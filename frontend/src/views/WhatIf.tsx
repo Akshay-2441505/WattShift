@@ -3,6 +3,7 @@ import { getBacktest, getBacktestSample, startBacktest } from '../api'
 import { ErrorList, Field, PageHead, Section, SpeedNote, Swatch, Term } from '../components/ui'
 import { insight, toRequest, validateAssumptions, type Draft } from '../lib/backtest'
 import { fmtInr } from '../lib/data'
+import { shipped } from '../lib/saved'
 import { ZONE_KEY, ZONE_ORDER, ZONE_WORD } from '../lib/zones'
 import type { BacktestResult, BacktestRun, BacktestSample } from '../types'
 
@@ -164,7 +165,7 @@ function Grid({ r }: { r: BacktestResult }) {
 }
 
 export function WhatIf() {
-  const [sample, setSample] = useState<BacktestSample | null>(null)
+  const [sample, setSample] = useState<BacktestSample>(shipped.sample)
   const [source, setSource] = useState<'sample' | 'upload'>('sample')
   const [fileText, setFileText] = useState<string | null>(null)
   const [fileName, setFileName] = useState('')

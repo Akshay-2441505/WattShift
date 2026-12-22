@@ -28,7 +28,7 @@ these steps need your accounts, so they are yours to do. Nothing here has been d
    redeploy). `PRODUCTION=1` and `REPLAN_SECONDS=1800` are already in `render.yaml`.
 4. **Vercel:** import the repository, root directory `frontend`, and set `VITE_API_URL` to the Render address (no trailing
    slash). The dashboard uses `#/` routes, so no rewrite rules are needed. Put the Vercel address into `CORS_ORIGINS` on Render.
-5. **Check:** open the dashboard, wait for the API to wake (about a minute the first time), open **Prices today**, submit a job
+5. **Check:** open **Prices today**, wait for the "Saved on" note to go (about a minute the first time), submit a job
    from **Try it** (it asks for the API key).
 
 ## Filling the hosted Measured page
@@ -48,9 +48,11 @@ The hosted "Try it" page says plainly that the server cannot run jobs (`/health`
 
 ## Staying inside the free plans
 
-- **Render** sleeps the API after 15 minutes without visitors and wakes it in about a minute. That is fine for a showcase, and the
-  dashboard says "waiting for the API to come up" while it wakes. **Do not add a keep-alive pinger.** It would use nearly all of the
-  750 monthly hours and keep the database awake.
+- **Render** sleeps the API after 15 minutes without visitors and wakes it in about a minute. Visitors do not wait for it: every
+  page opens on saved data (the last answers this browser received, else `frontend/src/lib/shipped.json`), says so, and switches to live
+  data by itself. **Do not add a keep-alive pinger.** It would use nearly all of the 750 monthly hours and keep the database awake.
+- **`shipped.json`** is a copy of the hosted API's answers from 22 Dec 2026, without exchange prices (they expire in a day). Refresh it
+  when the hosted demo data or the tariff changes (the tariff is re-set every 1 April); the page marks an expired tariff by itself.
 - **Neon's** free compute hours (100 a month per project) are only used while something is asking the database questions. On a hosted
   API with no Kaggle provider the job loop runs every 30 minutes (`IDLE_DISPATCH_SECONDS`), re-planning every 30 minutes
   (`REPLAN_SECONDS`), prices are fetched every 3 hours, and a dashboard tab that is not on screen stops polling. If the hours run out,

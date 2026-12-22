@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { usePoll } from './usePoll'
 import { useTheme } from './lib/useTheme'
 import { GlossaryProvider, Notice, useGlossary } from './components/ui'
-import { fmtDayHM, fmtHM } from './lib/time'
+import { fmtDate, fmtDayHM, fmtHM } from './lib/time'
 import { Home } from './views/Home'
 import { Live } from './views/Live'
 import { Measured } from './views/Measured'
@@ -103,25 +103,28 @@ function Shell() {
           </ul>
         </nav>
         <div className="ml-auto flex items-center gap-4 text-[15px]">
-          {d && (
-            <span className="num hidden text-ink-3 2xl:inline" title={d.forecast.mode === 'replay' ? 'A fast simulated clock over a real past day of prices' : 'Real time, real exchange prices'}>
-              {d.forecast.mode === 'replay' ? `Replay ${fmtDayHM(d.forecast.now)}` : `${fmtHM(d.forecast.now)} IST`}
-            </span>
-          )}
+          <span className="num hidden text-ink-3 2xl:inline" title={d.forecast.mode === 'replay' ? 'A fast simulated clock over a real past day of prices' : 'Real time, real exchange prices'}>
+            {d.forecast.mode === 'replay' ? `Replay ${fmtDayHM(d.forecast.now)}` : `${fmtHM(d.forecast.now)} IST`}
+          </span>
           <button type="button" className="btn btn-small btn-quiet" onClick={theme.toggle}>{theme.now === 'dark' ? 'Day mode' : 'Night mode'}</button>
           <button type="button" className="btn btn-small btn-quiet" onClick={() => openWords()}>Words used here</button>
         </div>
       </header>
       <hr className="border-ink" />
-      {d?.forecast.mode === 'replay' && (
+      {d.forecast.mode === 'replay' && (
         <Notice>
           Replay clock: this server’s clock runs {d.forecast.sim_scale} times faster than real time, over a real past day of prices. Times and prices on the pages that follow the server clock are replayed, not today’s.
         </Notice>
       )}
 
       <main id="main" tabIndex={-1} className="outline-none">
-        {tab === 'home' ? <Home /> : tab === 'live' ? <Live /> : tab === 'prices' ? <Prices data={d} error={poll.error} /> : tab === 'whatif' ? <WhatIf /> : tab === 'measured' ? <Measured /> : <Try poll={poll} />}
+        {tab === 'home' ? <Home /> : tab === 'live' ? <Live /> : tab === 'prices' ? <Prices data={d} saved={poll.saved} error={poll.error} /> : tab === 'whatif' ? <WhatIf /> : tab === 'measured' ? <Measured /> : <Try poll={poll} />}
       </main>
+      {poll.saved && !poll.error && (tab === 'prices' || tab === 'measured' || tab === 'try') && (
+        <p role="status" className="saved-note">
+          Saved on {fmtDate(d.fetchedAt)}. The live server is waking up, which can take a minute; this page then updates by itself.
+        </p>
+      )}
     </div>
   )
 }

@@ -26,3 +26,16 @@ export const fmtHMS = (iso: string) => {
   const d = ist(iso)
   return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`
 }
+
+/** The tariff season (IST month) at `ms` (epoch ms). */
+export const seasonAt = (ms: number): 'apr_sep' | 'oct_mar' => {
+  const m = new Date(ms + OFFSET_MS).getUTCMonth() + 1
+  return m >= 4 && m <= 9 ? 'apr_sep' : 'oct_mar'
+}
+
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/** "22 Dec", from epoch ms. */
+export const fmtDate = (ms: number) => {
+  const d = new Date(ms + OFFSET_MS)
+  return `${d.getUTCDate()} ${MONTH[d.getUTCMonth()]}`
+}

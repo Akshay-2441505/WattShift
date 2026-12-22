@@ -5,8 +5,9 @@ import { DataTable, ErrorList, Field, Notice, PageHead, Section, SpeedNote, Term
 import { fmtInr } from '../lib/data'
 import { deadlineToIso, hoursAhead, MAX_DURATION_MIN, tomorrowAt, validateJob } from '../lib/job'
 import { fmtDayHM } from '../lib/time'
+import { shipped } from '../lib/saved'
 import { ZONE_KEY, ZONE_WORD } from '../lib/zones'
-import type { JobStatus, Snapshot } from '../types'
+import type { JobStatus } from '../types'
 import { useMeasured } from '../useMeasured'
 import type { PollState } from '../usePoll'
 
@@ -58,11 +59,11 @@ function JobStrip({ job }: { job: Job }) {
 export function Try({ poll }: { poll: PollState }) {
   const uid = useId()
   const measured = useMeasured()
-  const [canRun, setCanRun] = useState(true) // assume yes until the server says otherwise
+  const [canRun, setCanRun] = useState(shipped.health.can_run_jobs) // as last known, until the server answers
   useEffect(() => {
     getHealth().then((h) => setCanRun(h.can_run_jobs), () => {})
   }, [])
-  const d: Snapshot | null = poll.data
+  const d = poll.data
   const [duration, setDuration] = useState('60')
   const [deadline, setDeadline] = useState('')
   const [power, setPower] = useState('')
@@ -72,14 +73,6 @@ export function Try({ poll }: { poll: PollState }) {
   const [busy, setBusy] = useState(false)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
 
-  if (!d) {
-    return (
-      <>
-        <PageHead title="Try it">Give Wattshift a job and a deadline, and it picks the cheapest time to run it.</PageHead>
-        <p role="status" className="py-8 text-ink-2">{poll.error ? 'Waiting for the Wattshift API to come up…' : 'Loading…'}</p>
-      </>
-    )
-  }
   const nowIso = d.forecast.now
   if (!deadline) setDeadline(hoursAhead(nowIso, 12))
 
